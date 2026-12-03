@@ -11,6 +11,5 @@
   "homepage": "https://github.com/CBI-PITT/web3d_rust/tree/master/crates/plugins/computational-clearing-wasm",
   "verified": true,
   "capabilities": [],
-  "tag": "plugin-computational-clearing-wasm-0.1.0",
-  "asset": "plugin.wasm"
+  "artifact": "artifacts/computational-clearing-wasm/0.1.0/plugin.wasm"
 }
