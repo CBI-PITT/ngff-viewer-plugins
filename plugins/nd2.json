@@ -1,0 +1,16 @@
+{
+  "id": "nd2",
+  "name": "Nikon ND2 reader",
+  "kind": "reader",
+  "version": "0.1.0",
+  "abi": 1,
+  "min_app": "0.1.0",
+  "description": "Sandboxed Nikon ND2 reader (modern v2/v3 subset: raw + zlib; the nd2 crate plus the file's CLx calibration). Reads only the dataset you open.",
+  "author": "CBI Pitt",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/CBI-PITT/web3d_rust/tree/master/crates/plugins/nd2-wasm",
+  "verified": true,
+  "capabilities": ["io:read"],
+  "claims": ["nd2"],
+  "artifact": "artifacts/nd2/0.1.0/plugin.wasm"
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-03T03:27:10+00:00",
+  "updated": "2026-12-03T03:57:19+00:00",
   "plugins": [
     {
       "id": "computational-clearing-wasm",
@@ -19,6 +19,30 @@
         "url": "https://raw.githubusercontent.com/CBI-PITT/ngff-viewer-plugins/master/artifacts/computational-clearing-wasm/0.1.0/plugin.wasm",
         "sha256": "69fc367bf39c905f626881461d68dbc9197b70531969269e7cd94654dd76b2f7",
         "size": 148074
+      }
+    },
+    {
+      "id": "nd2",
+      "name": "Nikon ND2 reader",
+      "kind": "reader",
+      "version": "0.1.0",
+      "abi": 1,
+      "min_app": "0.1.0",
+      "claims": [
+        "nd2"
+      ],
+      "description": "Sandboxed Nikon ND2 reader (modern v2/v3 subset: raw + zlib; the nd2 crate plus the file's CLx calibration). Reads only the dataset you open.",
+      "author": "CBI Pitt",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/CBI-PITT/web3d_rust/tree/master/crates/plugins/nd2-wasm",
+      "capabilities": [
+        "io:read"
+      ],
+      "verified": true,
+      "wasm": {
+        "url": "https://raw.githubusercontent.com/CBI-PITT/ngff-viewer-plugins/master/artifacts/nd2/0.1.0/plugin.wasm",
+        "sha256": "5afacb2f76f95a1a917762328cc99b3ecd793afba2931d2a57d61471933b177b",
+        "size": 282075
       }
     }
   ]
