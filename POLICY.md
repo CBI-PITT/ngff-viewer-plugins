@@ -41,7 +41,9 @@ index**. It is not a security guarantee and not a support commitment.
 
 - Artifacts are immutable per published version. A re-upload that changes bytes requires a new
   version (the hash in the index would otherwise not match).
-- First-party artifacts are GitHub release assets on `plugin/<id>/<version>` tags.
+- First-party artifacts are committed under `artifacts/<id>/<version>/` in this repo and
+  served from raw.githubusercontent (release assets are the alternative). Never overwrite a
+  published version's bytes — a new version gets a new directory.
 - Third-party artifacts may be hosted anywhere reachable over HTTPS, provided the index pins
   the exact bytes. Do not link an artifact behind an authentication wall or a redirect chain
   that can change.

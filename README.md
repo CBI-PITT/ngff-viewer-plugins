@@ -3,9 +3,9 @@
 The official plugin index for the [ngff-viewer](https://github.com/CBI-PITT/web3d_rust).
 Public so labs outside CBI-PITT can install reviewed plugins.
 
-This repository holds **data only**: the signed index, the per-plugin metadata, and the
-policy. Plugin artifacts are GitHub release assets here (or, for third parties, on their own
-hosting), pinned by sha256 in the index.
+This repository holds **data only**: the signed index, the per-plugin metadata, the policy,
+and the first-party artifacts (third parties host their own artifacts; the index pins the
+hash).
 
 ```
 registry.json        the index (schema 1) — GENERATED, never hand-edited hashes
@@ -13,9 +13,15 @@ registry.json.sig    its detached ed25519 signature (the client requires one for
 schema.json          the index JSON Schema
 POLICY.md            what `verified` means, namespaces, yanking, the review bar
 plugins/<id>.json    per-plugin reviewed metadata (the SOURCE of truth for an entry)
+artifacts/<id>/<v>/  first-party wasm artifacts (served via raw.githubusercontent)
 keys/                the signing key's public half + handling notes
 validate.py          the CI check (schema shape + signature)
 ```
+
+First-party artifacts are committed under `artifacts/` and served from raw.githubusercontent:
+public, CDN-served, and immune to the `/releases/download/<tag>/<asset>` route's quirks (a
+slashed tag 404s; newly uploaded release assets have also 404'd there). Release assets remain
+supported via a `tag` + `asset` entry instead of `artifact`.
 
 ## Install
 
@@ -35,19 +41,19 @@ Run from a checkout of the app repository (the build pipeline lives there):
 cargo build --release -p computational-clearing-wasm --target wasm32-unknown-unknown
 cp target/wasm32-unknown-unknown/release/computational_clearing_wasm.wasm /tmp/plugin.wasm
 
-# publish the artifact as a release in THIS repo (flat tag: slashed tags 404)
-gh release create "plugin-computational-clearing-wasm-0.1.0" /tmp/plugin.wasm \
-  --repo CBI-PITT/ngff-viewer-plugins --title "computational-clearing-wasm 0.1.0" --notes "…"
+# copy the artifact into the versioned path (never overwrite a published version)
+mkdir -p artifacts/computational-clearing-wasm/0.1.0
+cp /tmp/plugin.wasm artifacts/computational-clearing-wasm/0.1.0/plugin.wasm
 
 # regenerate the index from plugins/ + the built bytes, then sign it
 python3 scripts/gen_registry.py \
   --plugins <this-repo>/plugins \
-  --artifact computational-clearing-wasm=/tmp/plugin.wasm \
+  --artifact computational-clearing-wasm=artifacts/computational-clearing-wasm/0.1.0/plugin.wasm \
   --repo CBI-PITT/ngff-viewer-plugins --out <this-repo>/registry.json
 python3 scripts/sign_registry.py --key ~/.config/ngff-viewer/registry-key \
   --index <this-repo>/registry.json
 
-# commit registry.json + registry.json.sig (CI validates the signature)
+# commit registry.json + registry.json.sig + the artifact (CI validates the signature)
 ```
 
 The private signing key stays with the release manager, **outside** any repository. See
