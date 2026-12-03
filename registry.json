@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-03T03:57:19+00:00",
+  "updated": "2026-12-03T04:14:28+00:00",
   "plugins": [
     {
       "id": "computational-clearing-wasm",
@@ -25,7 +25,7 @@
       "id": "nd2",
       "name": "Nikon ND2 reader",
       "kind": "reader",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "abi": 1,
       "min_app": "0.1.0",
       "claims": [
@@ -35,14 +35,15 @@
       "author": "CBI Pitt",
       "license": "MIT OR Apache-2.0",
       "homepage": "https://github.com/CBI-PITT/web3d_rust/tree/master/crates/plugins/nd2-wasm",
+      "changelog": "0.1.1: a large read buffer in the guest (the host read path dominated plane decodes on network filesystems) and a pooled reader (parallel plane decodes).",
       "capabilities": [
         "io:read"
       ],
       "verified": true,
       "wasm": {
-        "url": "https://raw.githubusercontent.com/CBI-PITT/ngff-viewer-plugins/master/artifacts/nd2/0.1.0/plugin.wasm",
-        "sha256": "5afacb2f76f95a1a917762328cc99b3ecd793afba2931d2a57d61471933b177b",
-        "size": 282075
+        "url": "https://raw.githubusercontent.com/CBI-PITT/ngff-viewer-plugins/master/artifacts/nd2/0.1.1/plugin.wasm",
+        "sha256": "c7ecee0c5d63244da35039b9498b54eb9e8f077b6f81b2301003d597326e1570",
+        "size": 286723
       }
     }
   ]
