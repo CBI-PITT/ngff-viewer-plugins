@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/CBI-PITT/web3d_rust/master/registry/schema.json",
+  "title": "ngff-viewer plugin registry index",
+  "description": "Schema 1 of the plugin index. The app validates these rules on every fetch; a stricter review applies to entries (see POLICY.md).",
+  "type": "object",
+  "required": ["schema", "plugins"],
+  "additionalProperties": true,
+  "properties": {
+    "schema": { "const": 1 },
+    "updated": { "type": ["string", "null"] },
+    "plugins": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["id", "kind", "version"],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "name": { "type": "string" },
+        "kind": { "enum": ["reader", "annotation", "feature"] },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+].*)?$"
+        },
+        "abi": { "type": "integer", "minimum": 1 },
+        "min_app": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+].*)?$"
+        },
+        "description": { "type": "string" },
+        "author": { "type": "string" },
+        "license": { "type": "string" },
+        "homepage": { "type": "string" },
+        "changelog": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "yanked": { "type": "boolean" },
+        "capabilities": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "wasm": { "$ref": "#/$defs/wasm" },
+        "source": { "$ref": "#/$defs/source" }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["wasm"] },
+          "then": { "required": ["abi"] }
+        }
+      ]
+    },
+    "wasm": {
+      "type": "object",
+      "required": ["url", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^(https|file)://"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["type", "package"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string" },
+        "package": { "type": "string" }
+      }
+    }
+  }
+}

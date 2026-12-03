@@ -1,0 +1,16 @@
+{
+  "id": "computational-clearing-wasm",
+  "name": "Computational clearing (wasm)",
+  "kind": "feature",
+  "version": "0.1.0",
+  "abi": 1,
+  "min_app": "0.1.0",
+  "description": "Sandboxed computational-clearing display stage: a background floor, gamma and gain tuned live against the channel's display window.",
+  "author": "CBI Pitt",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/CBI-PITT/web3d_rust/tree/master/crates/plugins/computational-clearing-wasm",
+  "verified": true,
+  "capabilities": [],
+  "tag": "plugin-computational-clearing-wasm-0.1.0",
+  "asset": "plugin.wasm"
+}
