@@ -1,0 +1,21 @@
+{
+  "id": "csv-spots",
+  "name": "CSV spots",
+  "kind": "annotation",
+  "version": "0.1.0",
+  "abi": 1,
+  "min_app": "0.1.0",
+  "description": "Sandboxed annotation reader: x/y/z/radius spots from a <stem>.spots.csv or .spots.tsv sibling beside the dataset, with the extra numeric columns kept as properties. Reads only files beside the dataset you open.",
+  "author": "CBI Pitt",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/CBI-PITT/web3d_rust/tree/master/crates/plugins/csv-spots-wasm",
+  "verified": true,
+  "capabilities": [
+    "io:read:siblings"
+  ],
+  "claims": [
+    ".spots.csv",
+    ".spots.tsv"
+  ],
+  "artifact": "artifacts/csv-spots/0.1.0/plugin.wasm"
+}

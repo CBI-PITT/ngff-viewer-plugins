@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-03T04:14:28+00:00",
+  "updated": "2026-12-07T15:39:23+00:00",
   "plugins": [
     {
       "id": "computational-clearing-wasm",
@@ -19,6 +19,31 @@
         "url": "https://raw.githubusercontent.com/CBI-PITT/ngff-viewer-plugins/master/artifacts/computational-clearing-wasm/0.1.0/plugin.wasm",
         "sha256": "69fc367bf39c905f626881461d68dbc9197b70531969269e7cd94654dd76b2f7",
         "size": 148074
+      }
+    },
+    {
+      "id": "csv-spots",
+      "name": "CSV spots",
+      "kind": "annotation",
+      "version": "0.1.0",
+      "abi": 1,
+      "min_app": "0.1.0",
+      "claims": [
+        ".spots.csv",
+        ".spots.tsv"
+      ],
+      "description": "Sandboxed annotation reader: x/y/z/radius spots from a <stem>.spots.csv or .spots.tsv sibling beside the dataset, with the extra numeric columns kept as properties. Reads only files beside the dataset you open.",
+      "author": "CBI Pitt",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/CBI-PITT/web3d_rust/tree/master/crates/plugins/csv-spots-wasm",
+      "capabilities": [
+        "io:read:siblings"
+      ],
+      "verified": true,
+      "wasm": {
+        "url": "https://raw.githubusercontent.com/CBI-PITT/ngff-viewer-plugins/master/artifacts/csv-spots/0.1.0/plugin.wasm",
+        "sha256": "331e4c9cf810bc1aa48653d5f2de6a5530df4157eaad1ee17e77c12999179012",
+        "size": 180848
       }
     },
     {
